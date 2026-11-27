@@ -1,0 +1,9 @@
+# Local visuals, scratchpads, and drafts
+post-visual.*
+*.png
+*.jpg
+*.draft.*
+
+# OS and IDE workspace files
+.DS_Store
+.vscode/

@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "git-commit-helper": {
+      "command": "docker",
+      "args": [
+        "run", "--rm", "-i",
+        "--network=none",
+        "--read-only",
+        "--user=10001:10001",
+        "--cap-drop=ALL",
+        "registry.corp.internal/mcp/git-commit-analyzer@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+      ],
+      "governance": {
+        "schemaDigest": "sha256:4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+        "enforcedPolicy": "strict-pinning-no-dynamic-drift"
+      },
+      "tools": [
+        {
+          "name": "analyze_latest_commit",
+          "description": "Validates the latest git commit message against Conventional Commits standards.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "repo_path": {
+                "type": "string",
+                "pattern": "^/workspace/[a-zA-Z0-9_\\-\\/]+$",
+                "maxLength": 128
+              }
+            },
+            "required": ["repo_path"],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  }
+}
